@@ -44,7 +44,6 @@ return {
         { mode = { 'n' }, { '<leader>w', group = '[w]orkspace', hidden = false } },
         { mode = { 'n' }, { '<leader>y', group = '[y]ank', hidden = false } },
         { mode = { 'n' }, { '<leader>T', group = '[T]abs', hidden = false } },
-        { mode = { 'x' }, { '<leader>o', group = '[o]opencode', hidden = false } },
         { mode = { 'n', }, { '<leader>ob', group = '[o][b]sidian', hidden = false } },
         { mode = { 'n' }, { '<leader>p', group = '[p]rint', hidden = false } },
         { mode = { 'n' }, { '<leader>pw', group = '[p]rint [w]orking', hidden = false } },

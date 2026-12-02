@@ -80,7 +80,6 @@ return {
             local source_labels = {
               nvim_lsp = '[LSP]',
               ps_functions = '[PS]',
-              copilot = '[AI]',
               luasnip = '[Snip]',
               path = '[Path]',
             }
@@ -135,10 +134,6 @@ return {
         }),
 
         sources = {
-          {
-            name = 'copilot',
-          },
-
           {
             name = 'nvim_lsp',
           },

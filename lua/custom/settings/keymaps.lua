@@ -142,10 +142,6 @@ end, { desc = '[D]elete buffer [F]orce' })
 local buffer_close_all_keymap_ignored_filetypes = {
   'NvimTree',
   'toggleterm',
-  'copilot-chat',
-  'Avante',
-  'AvanteSelectedFiles',
-  'AvanteInput',
 }
 
 vim.keymap.set('n', '<leader>bca', function()
@@ -165,10 +161,6 @@ end, { desc = 'Wipeout all other file buffers' })
 local buffer_close_all_keymap_ignored_filetypes = {
   'NvimTree',
   'toggleterm',
-  'copilot-chat',
-  'Avante',
-  'AvanteSelectedFiles',
-  'AvanteInput',
 }
 vim.keymap.set('n', '<leader>bca', function()
   local current = vim.api.nvim_get_current_buf()

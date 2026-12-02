@@ -1,7 +1,7 @@
 return {
   'MeanderingProgrammer/render-markdown.nvim',
   opts = {
-    file_types = { 'markdown', 'Avante' },
+    file_types = { 'markdown' },
     language_map = {
       powershell = 'ps1',
     },
@@ -29,7 +29,7 @@ return {
       },
     },
   },
-  ft = { 'markdown', 'Avante' },
+  ft = { 'markdown' },
   config = function(_, opts)
     require('nvim-web-devicons').set_icon {
       ps1 = {

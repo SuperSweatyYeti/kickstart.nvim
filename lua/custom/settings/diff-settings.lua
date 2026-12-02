@@ -1,4 +1,4 @@
--- Diff mode tweaks (affects :diffsplit, fugitive, and claudecode.nvim's diff tab)
+-- Diff mode tweaks (affects :diffsplit, fugitive, etc.)
 -- Neovim 0.12 defaults to inline:char and linematch:40
 
 -- Highlight changed words within a line instead of individual characters;

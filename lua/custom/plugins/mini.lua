@@ -29,7 +29,7 @@ return { -- Collection of various small independent plugins/modules
       },
     })
 
-    -- Inline hunk review (e.g. after Claude edits a file): toggle the overlay to
+    -- Inline hunk review: toggle the overlay to
     -- see deleted/added text in the same buffer, then accept or deny per hunk.
     -- Reference is the git index, so "accept" stages the hunk and "deny" reverts it
     --  - <leader>ao - toggle [o]verlay

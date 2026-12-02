@@ -251,7 +251,7 @@ return {
       desc = "Open or create today's daily note (Daily Notes/YYYY/M-Month/M-D-YYYY.md)",
     })
     require('which-key').add({
-      { mode = { 'n' }, { '<leader>o', group = '[o]opencode/[o]bsidian', hidden = false } },
+      { mode = { 'n' }, { '<leader>o', group = '[o]bsidian', hidden = false } },
       { mode = { 'n' }, { '<leader>ob', group = '[o][b]sidian', hidden = false } },
     })
     -- Daily Note Keymap
