@@ -158,27 +158,6 @@ vim.keymap.set('n', '<leader>bca', function()
   refresh_file_tree()
 end, { desc = 'Wipeout all other file buffers' })
 
-local buffer_close_all_keymap_ignored_filetypes = {
-  'NvimTree',
-  'toggleterm',
-}
-vim.keymap.set('n', '<leader>bca', function()
-  local current = vim.api.nvim_get_current_buf()
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if buf ~= current and vim.api.nvim_buf_is_loaded(buf) then
-      local bt = vim.bo[buf].buftype
-      local ft = vim.bo[buf].filetype
-      if bt == '' and not vim.tbl_contains(buffer_close_all_keymap_ignored_filetypes, ft) then
-        vim.cmd('bw! ' .. buf)
-      end
-    end
-  end
-
-  local ok, nvim_tree_api = pcall(require, 'nvim-tree.api')
-  if ok then
-    nvim_tree_api.tree.reload()
-  end
-end, { desc = 'Wipeout all other file buffers' })
 -- Step back and forth through buffer history
 vim.keymap.set('n', '<leader>bn', '<cmd>bNext<CR>', { desc = '[n]ext buffer' })
 vim.keymap.set('n', '<leader>bp', '<cmd>bprevious<CR>', { desc = '[p]revious buffer' })

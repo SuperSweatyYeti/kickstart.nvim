@@ -378,7 +378,7 @@ vim.keymap.set('n', 'yy', 'y_', { noremap = true, silent = true })
 -- Usage end.
 -- The initial state is optimistic (`true`) so plugins are not
 -- accidentally disabled while the asynchronous check is running.
-_G.internet_check = (function()
+local function create_internet_check()
   local state = {
     available = true,
   }
@@ -506,7 +506,13 @@ _G.internet_check = (function()
       return state.available
     end,
   }
-end)()
+end
+
+-- Disabled: nothing uses the check since the AI plugins were removed.
+-- Uncomment to start the background ping again (needed before any plugin
+-- uses `enabled = _G.internet_check.is_available`).
+-- _G.internet_check = create_internet_check()
+
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
