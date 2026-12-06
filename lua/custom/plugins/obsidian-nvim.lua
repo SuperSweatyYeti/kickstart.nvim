@@ -55,6 +55,7 @@ return {
           },
           linux = {
             '~/Documents/Obsidian-Vaults/Obsidian Vault',
+            '~/Obsidian/Obsidian Vault',
           },
         }),
       },
@@ -71,6 +72,7 @@ return {
           },
           linux = {
             '~/Documents/Obsidian-Vaults/AACI',
+            '~/Obsidian/AACI',
           },
         }),
       },
