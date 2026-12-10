@@ -3,6 +3,11 @@ return { -- Collection of various small independent plugins/modules
   config = function()
     -- Similar to Noice
     require('mini.notify').setup()
+    -- :MiniNotifyHistory - show all mini.notify notifications from this session
+    -- (Noice handles most vim.notify calls, so this is mostly LSP progress)
+    vim.api.nvim_create_user_command('MiniNotifyHistory', function()
+      MiniNotify.show_history()
+    end, { desc = 'Show mini.notify notification history' })
 
     -- Better Around/Inside textobjects
     --

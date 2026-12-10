@@ -47,17 +47,24 @@ return {
     -- ─────────────────────────────────────────────────────────
     vim.g.neo_tree_visible_file = nil
 
-    vim.api.nvim_create_autocmd({ 'BufEnter', 'WinEnter', 'BufModifiedSet' }, {
-      callback = function()
-        local bufname = vim.api.nvim_buf_get_name(0)
-        if bufname ~= '' and vim.bo.buftype == '' then
-          vim.g.neo_tree_visible_file = vim.fs.normalize(bufname)
-          pcall(function()
-            require('neo-tree.sources.manager').refresh('filesystem')
-          end)
-        end
-      end,
-    })
+    local function track_visible_file()
+      local bufname = vim.api.nvim_buf_get_name(0)
+      if bufname ~= '' and vim.bo.buftype == '' then
+        vim.g.neo_tree_visible_file = vim.fs.normalize(bufname)
+        pcall(function()
+          require('neo-tree.sources.manager').refresh('filesystem')
+        end)
+      end
+    end
+
+    vim.api.nvim_create_autocmd({ 'BufEnter', 'WinEnter' }, { callback = track_visible_file })
+    -- BufModifiedSet was removed in Neovim 0.13 (use OptionSet 'modified');
+    -- keep both so the config works on 0.12 and 0.13+
+    if vim.fn.exists('##BufModifiedSet') == 1 then
+      vim.api.nvim_create_autocmd('BufModifiedSet', { callback = track_visible_file })
+    else
+      vim.api.nvim_create_autocmd('OptionSet', { pattern = 'modified', callback = track_visible_file })
+    end
 
     -- ──────────────────────────────────────��──────────────────
     -- Helpers: telescope pickers that reveal in tree
