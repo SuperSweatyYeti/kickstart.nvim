@@ -3,7 +3,7 @@ return {
   "mikavilpas/yazi.nvim",
   enabled = true,
   event = "VeryLazy",
-  dependencies = { "folke/snacks.nvim", lazy = true },
+  dependencies = { "folke/snacks.nvim" }, -- loaded at startup, see snacks-image.lua
   keys = {
     -- 👇 in this section, choose your own keymappings!
     {
