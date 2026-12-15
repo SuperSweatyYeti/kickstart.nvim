@@ -30,6 +30,23 @@ return {
     end,
 
     config = function()
+      -- Rex: move between splits, then on to the next Rex pane at the edge.
+      -- Rex's init.lua sends Ctrl+hjkl here while Neovim is in the pane.
+      if vim.env.REX_BLOCK and not vim.env.TMUX then
+        local directions = { h = 'left', j = 'down', k = 'up', l = 'right' }
+        for key, direction in pairs(directions) do
+          vim.keymap.set('n', '<C-' .. key .. '>', function()
+            local win = vim.api.nvim_get_current_win()
+            vim.cmd.wincmd(key)
+            if vim.api.nvim_get_current_win() == win then
+              vim.system { 'rex', 'focus', direction }
+            end
+          end, { silent = true, desc = 'Navigate ' .. direction .. ' (splits and Rex panes)' })
+        end
+
+        return
+      end
+
       if is_os_windows() then
         -- Windows: native Neovim pane navigation
         vim.keymap.set('n', '<C-h>', '<C-w>h', { silent = true })
