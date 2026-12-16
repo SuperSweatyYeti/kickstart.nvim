@@ -778,6 +778,30 @@ return {
     })
 
     -- ─────────────────────────────────────────────────────────
+    -- :NeotreeToggleHiddenFiles (same as `H` in the tree, but works from any window)
+    -- ─────────────────────────────────────────────────────────
+    local function NeotreeToggleHiddenFiles()
+      local manager = require('neo-tree.sources.manager')
+      local state = vim.bo.filetype == 'neo-tree' and manager.get_state_for_window() or nil
+      if not state or state.name ~= 'filesystem' then
+        state = manager.get_state('filesystem')
+      end
+
+      if require('neo-tree.ui.renderer').window_exists(state) then
+        require('neo-tree.sources.filesystem.commands').toggle_hidden(state)
+      else
+        -- Tree is closed: just flip the setting, it applies on the next open
+        state.filtered_items.visible = not state.filtered_items.visible
+      end
+
+      vim.notify('Neo-tree hidden files: ' .. (state.filtered_items.visible and 'shown' or 'hidden'))
+    end
+
+    vim.api.nvim_create_user_command('NeotreeToggleHiddenFiles', NeotreeToggleHiddenFiles, {
+      desc = 'Toggle hidden files in Neo-tree',
+    })
+
+    -- ─────────────────────────────────────────────────────────
     -- Global keymaps (outside the tree buffer)
     -- ─────────────────────────────────────────────────────────
     vim.keymap.set('n', '<leader>fe', '<cmd>Neotree toggle<CR>', { desc = 'Toggle file explorer' })
