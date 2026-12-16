@@ -2,10 +2,11 @@
 -- installed, since Yazi uses it too. Restart Neovim after changing it.
 -- Show images inside Markdown files, and when opening an image file.
 -- Needs ImageMagick for anything other than PNG. Troubleshoot: :checkhealth snacks
+local enabled = false
 return {
   {
     'folke/snacks.nvim',
-    enabled = true,
+    enabled = enabled,
     lazy = false,
     priority = 1000,
     init = function()
