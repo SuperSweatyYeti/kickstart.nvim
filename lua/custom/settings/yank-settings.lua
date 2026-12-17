@@ -2,7 +2,7 @@
 -- OSC52 yank-only + Yanky setup + preserve-yank delete behavior
 --
 -- Requirements / behavior:
---   - OSC52 for SSH clipboard: copy ONLY on yank (never on delete/change)
+--   - OSC52 for SSH/Rex clipboard: copy ONLY on yank (never on delete/change)
 --   - p/P should always paste the last explicit yank (unnamed register preserved)
 --   - delete/change should NOT clobber unnamed or clipboard
 --   - but delete/change should still be saved to register "1
@@ -14,12 +14,16 @@
 --   Do NOT set vim.g.clipboard = { ... osc52 ... } anywhere else.
 
 ------------------------------------------------------------
--- 1) OSC52: copy ONLY on yank, ONLY in SSH sessions
+-- 1) OSC52: copy ONLY on yank, ONLY in SSH sessions and Rex panes
 ------------------------------------------------------------
 do
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CLIENT ~= nil or vim.env.SSH_CONNECTION ~= nil
 
-  if in_ssh then
+  -- The Rex server has no WAYLAND_DISPLAY/DISPLAY, so wl-copy/xclip can't work in
+  -- its panes. Rex puts OSC52 copies on the clipboard of the machine you're at.
+  local in_rex = vim.env.REX_BLOCK ~= nil
+
+  if in_ssh or in_rex then
     vim.opt.clipboard = ''
 
     -- Prevent hangs when terminal loses focus during clipboard operations
