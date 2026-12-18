@@ -98,7 +98,10 @@ end
 -- 3) Preserve last yank for p/P, but keep deletes accessible in register "1
 ------------------------------------------------------------
 do
+  -- Over SSH and in Rex the clipboard is OSC52 copy-only (see section 1): reading + or *
+  -- fails with "clipboard: provider returned invalid data", so don't save/restore them there.
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CLIENT ~= nil or vim.env.SSH_CONNECTION ~= nil
+    or vim.env.REX_BLOCK ~= nil
 
   ---@param keys string  the raw key(s) to feed, e.g. "d", "c", "x", "s"
   local function op_to_reg1(keys)
@@ -181,7 +184,9 @@ end
 vim.keymap.set('n', '<leader>vaa', 'ggVG', { noremap = true, desc = '[v]isually select [a]ll text from current buffer' })
 -- Keymap to delete everything in the current buffer AND DON'T clobber system clipboard add to yank history instead
 vim.keymap.set('n', '<leader>vad', function()
+  -- Also skip the clipboard in Rex: its clipboard is copy-only (see section 1).
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CLIENT ~= nil or vim.env.SSH_CONNECTION ~= nil
+    or vim.env.REX_BLOCK ~= nil
 
   local prev_contents = vim.fn.getreg('"')
   local prev_type = vim.fn.getregtype('"')
